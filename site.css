@@ -347,6 +347,5 @@ footer{padding:20px 0 calc(84px + max(env(safe-area-inset-bottom,0px),var(--bott
 .credito .credito-esq{text-align:left}
 .credito .credito-dir{margin-left:auto;text-align:right;white-space:normal}
 }
-/* Pause continuous motion when the product stage is off-screen. */
 .produto-palco.fora-da-tela{animation-play-state:paused!important}
 #historia .story-progresso{height:100%;transform:scaleY(0);transform-origin:top}

@@ -1,27 +1,15 @@
-# Kombinando a Dieta — site institucional
+# Kombinando a Dieta — site institucional final
 
-Versão otimizada para hospedagem estática (GitHub Pages ou equivalente), sem dependências de instalação ou build.
+Versão otimizada para hospedagem estática, sem instalação ou compilação.
 
-## Publicação
+## Publicação no GitHub Pages
 
-1. Extraia o ZIP.
-2. Envie **todo o conteúdo extraído** para a raiz do repositório ou para a pasta de publicação do GitHub Pages, substituindo o index.html anterior. Mantenha a estrutura abaixo.
-3. Faça o commit e o push. No GitHub Pages, configure a origem de publicação para a branch e pasta em que os arquivos foram enviados.
-4. Abra o endereço publicado e confira o site no celular e no desktop.
+Extraia o ZIP e envie todo o conteúdo para a raiz do repositório (ou a pasta de publicação escolhida), preservando a estrutura. Faça commit e push. Em Settings > Pages, selecione a branch e a pasta em que publicou os arquivos.
 
-```
-index.html
-site.css
-site.js
-.nojekyll
-assets/
-  imagens/
-    ... arquivos WebP
-README.md
-```
+- index.html: página principal
+- site.css: estilos
+- site.js: interações e animações
+- assets/imagens/: imagens otimizadas
+- .nojekyll: permite publicar os recursos diretamente
 
-O HTML utiliza somente caminhos relativos para os recursos locais, portanto funciona também em uma subpasta. Não é necessário instalar Node.js ou executar comandos de compilação.
-
-As imagens do topo foram preservadas exatamente como no arquivo original. As demais imagens foram dimensionadas e compactadas em WebP, sem mudar seu conteúdo ou enquadramento. As fontes Google e os links externos originais foram mantidos.
-
-O HTML, CSS, JS e imagens precisam permanecer juntos: enviar somente o index.html não é suficiente.
+Não envie apenas o index.html deste ZIP: ele depende dos demais arquivos. O HTML autônomo entregue separadamente, por outro lado, contém todos os recursos locais embutidos. As capas desktop e mobile são idênticas às originais; as outras fotos foram compactadas em WebP sem recriação. Google Fonts e os links externos foram preservados.
