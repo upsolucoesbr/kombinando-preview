@@ -1,0 +1,40 @@
+name: Publicar site otimizado
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair site e substituir conteudo
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -l KOMBINANDO_site_otimizado_Git.zip
+          rm -rf /tmp/kombinando-site
+          mkdir -p /tmp/kombinando-site
+          unzip -q KOMBINANDO_site_otimizado_Git.zip -d /tmp/kombinando-site
+          rm -rf /tmp/kombinando-site/__MACOSX
+          find /tmp/kombinando-site -name .DS_Store -delete
+          INDEX_PATH="$(find /tmp/kombinando-site -maxdepth 4 -name index.html -print | sort | head -n 1)"
+          test -n "$INDEX_PATH"
+          ROOT="$(dirname "$INDEX_PATH")"
+          echo "Raiz detectada: $ROOT"
+          test -f "$ROOT/site.css"
+          test -f "$ROOT/site.js"
+          test -f "$ROOT/README.md"
+          test -f "$ROOT/.nojekyll"
+          ls "$ROOT"/assets/imagens/*.webp
+          grep -qi "Kombina" "$ROOT/index.html"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$ROOT"/. .
+          echo "Estrutura final:"
+          find . -path ./.git -prune -o -type f -print | sort
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Substituir pelo site otimizado Kombinando"
+          git push origin HEAD:main
