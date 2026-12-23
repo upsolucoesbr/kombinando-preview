@@ -1,0 +1,31 @@
+name: Substituir site
+on:
+  push:
+    branches: [main]
+    paths: ['KOMBINANDO_site3_otimizado_Git.zip']
+permissions:
+  contents: write
+jobs:
+  substituir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP e substituir tudo
+        run: |
+          set -eux
+          mkdir -p /tmp/site
+          unzip -q KOMBINANDO_site3_otimizado_Git.zip -d /tmp/site
+          test -f /tmp/site/index.html
+          test -f /tmp/site/site.css
+          test -f /tmp/site/site.js
+          test -f /tmp/site/.nojekyll
+          test -d /tmp/site/assets/imagens
+          find /tmp/site -type f | sort
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Substituir totalmente pelo site otimizado Kombinando site3'
+          git push
