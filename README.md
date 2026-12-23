@@ -1,15 +1,11 @@
-# Kombinando a Dieta — site institucional final
+# Kombinando a Dieta — site 3 otimizado
 
-Versão otimizada para hospedagem estática, sem instalação ou compilação.
+Versão estática pronta para publicação. Nenhuma instalação ou compilação necessária.
 
-## Publicação no GitHub Pages
+## GitHub Pages
 
-Extraia o ZIP e envie todo o conteúdo para a raiz do repositório (ou a pasta de publicação escolhida), preservando a estrutura. Faça commit e push. Em Settings > Pages, selecione a branch e a pasta em que publicou os arquivos.
+Extraia o ZIP e envie todos os arquivos e pastas para a raiz (ou pasta de publicação configurada) do repositório. Faça commit e push. Configure Settings > Pages para publicar da branch e pasta escolhidas.
 
-- index.html: página principal
-- site.css: estilos
-- site.js: interações e animações
-- assets/imagens/: imagens otimizadas
-- .nojekyll: permite publicar os recursos diretamente
+Estrutura: index.html, site.css, site.js, assets/imagens/, .nojekyll.
 
-Não envie apenas o index.html deste ZIP: ele depende dos demais arquivos. O HTML autônomo entregue separadamente, por outro lado, contém todos os recursos locais embutidos. As capas desktop e mobile são idênticas às originais; as outras fotos foram compactadas em WebP sem recriação. Google Fonts e os links externos foram preservados.
+As capas desktop e celular foram preservadas sem recompressão. As outras imagens foram compactadas em WebP sem recriar seu conteúdo. A versão em HTML único é entregue separadamente e não depende deste pacote. Para usar este ZIP, não envie apenas o index.html: todos os arquivos precisam permanecer juntos.

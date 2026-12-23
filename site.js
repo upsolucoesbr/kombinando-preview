@@ -11,7 +11,6 @@
   }
   addEventListener('scroll', schedule, { passive:true });
   addEventListener('resize', schedule, { passive:true });
-
   if (supportsObserver && !reduced.matches) {
     const pending = new Map();
     const observer = new IntersectionObserver(entries => {
@@ -39,8 +38,6 @@
     if(history.length)document.documentElement.classList.add('js-story');
     const kombo=document.getElementById('kombo-foto');
     if(kombo&&kombo.getBoundingClientRect().top>innerHeight*.85){kombo.classList.add('esperando');register(kombo,()=>kombo.classList.remove('esperando'))}
-    // Revela elementos ultrapassados em saltos de navegação, sem forçar layout
-    // a cada evento de scroll.
     let settle;
     function onSettle(){
       if(!pending.size)return;
@@ -53,8 +50,7 @@
     ['scroll','resize','hashchange','pageshow'].forEach(ev=>addEventListener(ev,onSettle,{passive:true}));
     reduced.addEventListener?.('change',()=>{if(reduced.matches)[...pending.keys()].forEach(reveal)});
   }
-
-  // Linha do tempo: atualizações de layout em lote, posições armazenadas.
+  // Linha do tempo: cache das dimensões e atualização em lote.
   const story=document.getElementById('story');
   if(story){
     const bar=document.getElementById('story-progresso'), year=document.getElementById('story-ano');
@@ -70,8 +66,7 @@
     function update(){
       if(dirty)measure();
       if(!height)return;
-      const goal=innerHeight*.62;
-      const distance=Math.min(height,Math.max(0,goal-story.getBoundingClientRect().top));
+      const distance=Math.min(height,Math.max(0,innerHeight*.62-story.getBoundingClientRect().top));
       const frac=distance/height;
       if(frac===lastFraction)return;
       lastFraction=frac;
@@ -99,8 +94,7 @@
     if('ResizeObserver' in window){const ro=new ResizeObserver(invalidate);ro.observe(story);chapters.forEach(el=>ro.observe(el))}
     document.fonts?.ready.then(invalidate);addEventListener('load',invalidate,{once:true});
   }
-
-  // Pré-carrega apenas o próximo slide, suspende animações fora da tela.
+  // Carrossel: próximo produto sob demanda, suspensão fora da tela.
   const stage=document.querySelector('.produto-palco');
   if(stage){
     const slides=[...stage.querySelectorAll('img')];
@@ -137,7 +131,6 @@
     else{visible=true;sync()}
     document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);
   }
-
   const top=document.getElementById('topo');
   if(top){tasks.push(()=>top.classList.toggle('mostrar',scrollY>600));top.addEventListener('click',()=>scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'}))}
   const menuBtn=document.getElementById('menu-btn'),menuNav=document.getElementById('menu-nav');
