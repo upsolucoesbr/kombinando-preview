@@ -1,0 +1,40 @@
+name: Substituir site rodape
+on:
+  push:
+    branches: [main]
+    paths: ['KOMBINANDO_site3_rodape_atualizado_Git.zip']
+permissions:
+  contents: write
+jobs:
+  substituir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP, substituir tudo e preservar CNAME
+        run: |
+          set -eux
+          grep -qx 'kombinandoadieta.com' CNAME
+          cp CNAME /tmp/CNAME.preservado
+          mkdir -p /tmp/site
+          unzip -q KOMBINANDO_site3_rodape_atualizado_Git.zip -d /tmp/site
+          if [ ! -f /tmp/site/index.html ]; then
+            sub=$(find /tmp/site -mindepth 2 -maxdepth 2 -name index.html | head -n 1)
+            test -n "$sub"
+            src=$(dirname "$sub")
+            mkdir -p /tmp/site-final
+            cp -a "$src/." /tmp/site-final/
+            rm -rf /tmp/site
+            mv /tmp/site-final /tmp/site
+          fi
+          test -f /tmp/site/index.html
+          find /tmp/site -type f | sort
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          cp /tmp/CNAME.preservado CNAME
+          grep -qx 'kombinandoadieta.com' CNAME
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Substituir totalmente pelo site com rodape atualizado preservando CNAME'
+          git push
