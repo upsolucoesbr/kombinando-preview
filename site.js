@@ -132,7 +132,16 @@
     document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);
   }
   const top=document.getElementById('topo');
-  if(top){tasks.push(()=>top.classList.toggle('mostrar',scrollY>600));top.addEventListener('click',()=>scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'}))}
+  if(top){
+    const footer=document.querySelector('.kd-footer');
+    tasks.push(()=>{
+      top.classList.toggle('mostrar',scrollY>600);
+      // Mantém o botão acima do rodapé, sem cobrir os atalhos ou créditos.
+      const offset=footer?Math.max(0,innerHeight-footer.getBoundingClientRect().top):0;
+      top.style.setProperty('--kd-footer-offset',offset+'px');
+    });
+    top.addEventListener('click',()=>scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'}));
+  }
   const menuBtn=document.getElementById('menu-btn'),menuNav=document.getElementById('menu-nav');
   if(menuBtn&&menuNav){
     function close(){menuNav.classList.remove('aberto');menuBtn.classList.remove('aberto');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menu')}
